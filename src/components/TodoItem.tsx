@@ -1,4 +1,4 @@
-import type { Todo } from '../App';
+import type { Todo } from '../types';
 import { useTheme } from '../ThemeContext';
 
 interface TodoItemProps {

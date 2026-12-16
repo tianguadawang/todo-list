@@ -1,5 +1,5 @@
 import TodoItem from './TodoItem';
-import type { Todo } from '../App';
+import type { Todo } from '../types'
 
 interface TodoListProps {
   todos: Todo[];
