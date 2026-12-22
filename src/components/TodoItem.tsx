@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { Todo } from '../types';
 import { useTheme } from '../ThemeContext';
 
@@ -7,8 +8,9 @@ interface TodoItemProps {
   onDelete: (id: number) => void;
 }
 
-export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
-  const { theme } = useTheme(); // 消费主题
+function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
+  console.log('TodoItem render:', todo.id, todo.text);
+  const { theme } = useTheme();
 
   return (
     <li className={`${todo.done ? 'done' : ''} ${theme === 'dark' ? 'dark-li' : ''}`}>
@@ -19,3 +21,5 @@ export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
     </li>
   );
 }
+
+export default memo(TodoItem);

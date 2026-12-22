@@ -1,14 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoList from '../components/TodoList';
 import { useTheme } from '../ThemeContext';
-
-export interface Todo {
-  id: number;
-  text: string;
-  done: boolean;
-}
+import { useTodos } from '../hooks/useTodos';
+import type { Todo } from '../types';
 
 const loadTodos = (): Todo[] => {
   try {
@@ -22,44 +18,24 @@ const loadTodos = (): Todo[] => {
 };
 
 export default function TodoPage() {
-  const [todos, setTodos] = useState<Todo[]>(loadTodos);
+  const { todos, addTodo, toggleTodo, removeTodo } = useTodos(loadTodos());
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
 
-  const addTodo = (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    setTodos([...todos, { id: Date.now(), text: trimmed, done: false }]);
-  };
-
-  const toggleTodo = (id: number) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, done: !todo.done } : todo
-    ));
-  };
-
-  const removeTodo = (id: number) => {
-    setTodos(todos.filter(todo => todo.id !== id));
-  };
-
   return (
     <div className={theme}>
       <h1>Todo V4.0 RC</h1>
 
       <nav style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
-        <NavLink to="/" end>
-          首页
-        </NavLink>
-        <NavLink
-          to="/todos"
-          style={({ isActive }) => ({
-            fontWeight: isActive ? 'bold' : 'normal',
-          })}
-        >
+        <NavLink to="/" end>首页</NavLink>
+        <NavLink to="/todos" style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}>
           Todo
+        </NavLink>
+        <NavLink to="/archive" style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}>
+          Archive
         </NavLink>
       </nav>
 

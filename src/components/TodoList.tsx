@@ -1,5 +1,6 @@
+import { useMemo } from 'react';
 import TodoItem from './TodoItem';
-import type { Todo } from '../types'
+import type { Todo } from '../types';
 
 interface TodoListProps {
   todos: Todo[];
@@ -8,16 +9,21 @@ interface TodoListProps {
 }
 
 export default function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
-  if (todos.length === 0) return <p>暂无任务</p>;
-  
+  const sorted = useMemo(
+    () => [...todos].sort((a, b) => a.id - b.id),
+    [todos]
+  );
+
+  if (sorted.length === 0) return <p>暂无任务</p>;
+
   return (
     <ul>
-      {todos.map(todo => (
-        <TodoItem 
-          key={todo.id} 
-          todo={todo} 
-          onToggle={onToggle} 
-          onDelete={onDelete} 
+      {sorted.map(todo => (
+        <TodoItem
+          key={todo.id}
+          todo={todo}
+          onToggle={onToggle}
+          onDelete={onDelete}
         />
       ))}
     </ul>
