@@ -2,25 +2,29 @@ import { useState } from 'react';
 
 interface TodoFormProps {
   onAdd: (text: string) => void;
+  disabled?: boolean;
 }
 
-export default function TodoForm({ onAdd }: TodoFormProps) {
+export default function TodoForm({ onAdd, disabled }: TodoFormProps) {
   const [text, setText] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submit = () => {
+    if (disabled) return;
     onAdd(text);
     setText('');
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <div style={{ display: 'flex', gap: 8 }}>
       <input
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={e => setText(e.target.value)}
         placeholder="输入任务"
+        disabled={disabled}
       />
-      <button type="submit">添加</button>
-    </form>
+      <button onClick={submit} disabled={disabled}>
+        添加
+      </button>
+    </div>
   );
 }
